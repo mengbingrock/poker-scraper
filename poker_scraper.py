@@ -148,7 +148,6 @@ def scrape_poker_history():
     driver.maximize_window() # Maximizing helps avoid click interceptions
     
     all_hands_data = []
-    max_hands_to_scrape = 2  # limit for quick debugging
     scraped_count = 0
     
     try:
@@ -341,16 +340,10 @@ def scrape_poker_history():
                     all_hands_data.append(hand_data)
                     print(f"  [{i+1}/{len(sidebar_items)}] Scraped Hand #{hand_id}")
                     scraped_count += 1
-                    if scraped_count >= max_hands_to_scrape:
-                        print(f"Reached debug limit of {max_hands_to_scrape} hands. Stopping.")
-                        raise StopIteration  # exit both loops
                     
                 except Exception as e:
                     print(f"  Error scraping hand at index {i}: {e}")
                     continue
-                except StopIteration:
-                    # Bubble up to outer loop to stop early
-                    raise
 
             # --- Pagination: Click 'Next' ---
             try:
@@ -369,10 +362,6 @@ def scrape_poker_history():
                 
             except Exception as e:
                 print(f"Pagination error: {e}")
-                break
-            
-            # Stop outer loop if debug limit reached
-            if scraped_count >= max_hands_to_scrape:
                 break
                 
     finally:
