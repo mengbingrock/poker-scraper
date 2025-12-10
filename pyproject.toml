@@ -1,0 +1,17 @@
+[project]
+name = "poker-scraper"
+version = "0.1.0"
+description = "A web scraper for poker hand history from pokerbattle.ai"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "selenium>=4.15.0",
+    "webdriver-manager>=4.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+dev-dependencies = []
